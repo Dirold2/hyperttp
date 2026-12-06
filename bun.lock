@@ -7,7 +7,7 @@
       "dependencies": {
         "@hyperttp/auth": "^3.0.4",
         "@hyperttp/cache": "^3.0.4",
-        "@hyperttp/core": "^3.1.4",
+        "@hyperttp/core": "^3.1.5",
         "@hyperttp/crypto": "^3.0.4",
         "@hyperttp/inflight": "^3.0.5",
         "@hyperttp/interceptors": "^3.0.4",
@@ -110,7 +110,7 @@
 
     "@hyperttp/cache": ["@hyperttp/cache@3.0.4", "", { "peerDependencies": { "@hyperttp/types": "^0.5.8", "hcacher": "^0.3.2" } }, "sha512-EUyW9YdC7ojZcFqdn1foiHdstpus+A4YADBykWOZ403vpva4c/KzT/JI3scpLAjFr34IGKcYp/GEeQqqth/Ogw=="],
 
-    "@hyperttp/core": ["@hyperttp/core@3.1.4", "", { "peerDependencies": { "@hyperttp/types": "^0.5.8" } }, "sha512-2WT1+3LjZyrRPTMif1liIdTv9zbFHdriT9ENQPw9AuqhsGXzg6CpvHsI5qKfYIKHyJjcb1rR4wjyXBF5YW2gvQ=="],
+    "@hyperttp/core": ["@hyperttp/core@3.1.5", "", { "peerDependencies": { "@hyperttp/types": "^0.5.8" } }, "sha512-OMVRxBzF8WtiDW43KYss2kyZW3ccCpDLCzIuXc5R+gww/4n/brpYd4zNyBUE7Skt81TrlqwzwXa2zzy+6InW1A=="],
 
     "@hyperttp/crypto": ["@hyperttp/crypto@3.0.4", "", { "peerDependencies": { "@hyperttp/types": "^0.5.8" } }, "sha512-Zi5Ip+mnEsZydSvclv8uEK7PGExQWccuhx5ZkGRsjaBG7C3mQqyh6gpYa5xzc30Pis/WiXAho9GQ5hf4JSvxYg=="],
 

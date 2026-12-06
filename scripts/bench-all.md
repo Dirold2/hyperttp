@@ -17,14 +17,14 @@ A production experiment reused shortcut-owned options inside the request executo
 
 Node v26.13.1, Linux x64; 100000 iterations, 5 rounds, 10000 warmup operations, sequential isolated processes and a fixed in-memory transport. Medians below compare the same cases/settings; sampled B/op remains a statistical estimate.
 
-| Scenario | Before ops/s | Experiment ops/s | Before sampled B/op | Experiment sampled B/op |
-| --- | ---: | ---: | ---: | ---: |
-| GET bare, options | 771695 | 762828 | 2447 | 2485 |
-| POST bare, options | 515933 | 511898 | 2627 | 2591 |
-| GET full, options | 515427 | 498499 | 2977 | 2977 |
-| POST full, options | 149459 | 153469 | 5544 | 5561 |
-| POST bare, no options | 561072 | 571406 | 2395 | 2459 |
-| POST full, no options | 188860 | 189201 | 4826 | 4860 |
+| Scenario              | Before ops/s | Experiment ops/s | Before sampled B/op | Experiment sampled B/op |
+| --------------------- | -----------: | ---------------: | ------------------: | ----------------------: |
+| GET bare, options     |       771695 |           762828 |                2447 |                    2485 |
+| POST bare, options    |       515933 |           511898 |                2627 |                    2591 |
+| GET full, options     |       515427 |           498499 |                2977 |                    2977 |
+| POST full, options    |       149459 |           153469 |                5544 |                    5561 |
+| POST bare, no options |       561072 |           571406 |                2395 |                    2459 |
+| POST full, no options |       188860 |           189201 |                4826 |                    4860 |
 
 Raw results: `bench-dispatch-options-before.json`, `bench-dispatch-options-after.json`, `bench-dispatch-post-before.json`, and `bench-dispatch-post-after.json`. The after files describe the rejected experiment, **not the final source**.
 

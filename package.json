@@ -1,6 +1,6 @@
 {
   "name": "hyperttp",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "A high-performance, universal HTTP client for Node.js, Bun, Deno and Browser with caching, retries, queueing, rate limiting, cookies and logging.",
   "keywords": [
     "bun",
@@ -59,7 +59,7 @@
   "dependencies": {
     "@hyperttp/auth": "^3.0.4",
     "@hyperttp/cache": "^3.0.4",
-    "@hyperttp/core": "^3.1.4",
+    "@hyperttp/core": "^3.1.5",
     "@hyperttp/crypto": "^3.0.4",
     "@hyperttp/inflight": "^3.0.5",
     "@hyperttp/interceptors": "^3.0.4",
@@ -92,6 +92,8 @@
     "vitest": "^5.1.2"
   },
   "engines": {
+    "bun": ">=1.4.5",
+    "deno": ">=2.9.8",
     "node": ">=22.19.0"
   }
 }

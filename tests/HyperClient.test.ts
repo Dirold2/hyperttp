@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, inject, it, vi } from "vitest";
 import { HyperClient, RequestBuilder, type HyperTransport } from "../src/index.js";
 import { RestProtocol, RestSender, RestReceiver } from "@hyperttp/protocol-rest";
 import type { HyperClientOptions, HyperProtocol } from "@hyperttp/types";
+import type {} from "@hyperttp/transport-node";
 
 const BASE = inject("benchmarkBaseUrl");
 

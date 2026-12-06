@@ -40,7 +40,7 @@ jobs:
       - name: Setup Deno
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
-          deno-version: v2.9.x
+          deno-version: v2.9.8
 
       - name: Install dependencies
         run: bun install --ignore-scripts
@@ -150,7 +150,7 @@ jobs:
       - name: Setup Deno
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
-          deno-version: v2.9.x
+          deno-version: v2.9.8
 
       - name: Check built public entry
         run: deno check --no-config --no-lock --node-modules-dir=manual dist/index.js

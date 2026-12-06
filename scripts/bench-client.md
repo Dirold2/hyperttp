@@ -18,8 +18,8 @@ Throughput and allocation are measured in separate loops. Allocation sampling us
 Node.js 26.13.1, Linux x64; `BENCH_CASE=get BENCH_ITERATIONS=100000 BENCH_ROUNDS=5`. Same installed dependencies and benchmark before/after the client-only change:
 
 | Mode | Before ops/s | After ops/s | Before sampled B/op | After sampled B/op |
-| --- | ---: | ---: | ---: | ---: |
-| bare | 1,013,718 | 1,040,447 | 2,285 | 2,187 |
-| full | 617,097 | 630,169 | 2,820 | 2,693 |
+| ---- | -----------: | ----------: | ------------------: | -----------------: |
+| bare |    1,013,718 |   1,040,447 |               2,285 |              2,187 |
+| full |      617,097 |     630,169 |               2,820 |              2,693 |
 
 The small throughput difference is not a guarantee of faster real network requests. The change avoids empty option construction and object-rest copying for shortcuts without options; other scenarios are retained as controls.

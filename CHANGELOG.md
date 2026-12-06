@@ -1,6 +1,18 @@
 # Changelog
 
-## [0.8.0] - 2026-12-04
+## [0.8.1] - 2026-12-06
+
+### Changed
+
+- Update `@hyperttp/core` to `^3.1.5`, incorporating corrected server-role transport capability checks and consistent validation of fixed listener transports.
+- Align minimum supported Bun, Deno, and Node.js versions with the project's CI runtime matrix.
+
+### Testing
+
+- Add HyperServer integration tests covering server-only and client-only fixed transports.
+- Add regression coverage ensuring fixed REST + gRPC listeners require HTTP/2 support in the server role.
+
+## [0.8.0] - 2026-12-06
 
 ### Performance
 
