@@ -1,0 +1,1287 @@
+{
+  "runtime": "v26.13.1",
+  "platform": "linux",
+  "arch": "x64",
+  "iterations": 100000,
+  "rounds": 5,
+  "warmup": 10000,
+  "samplingInterval": 32768,
+  "results": [
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send-isolated/GET/empty/mocked-client-boundary",
+      "async": true,
+      "iterations": 100000,
+      "ops": 9957430.986788372,
+      "ns": 100.4275100000001,
+      "bytes": 275.88064,
+      "minBytes": 258.1648,
+      "maxBytes": 298.19088,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 9828237.785171224,
+          "ns": 101.74764000000012,
+          "bytes": 276.8628
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 9957430.986788372,
+          "ns": 100.4275100000001,
+          "bytes": 275.88064
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 10025519.961060889,
+          "ns": 99.74544999999992,
+          "bytes": 271.94552
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 9792841.256770162,
+          "ns": 102.11540999999997,
+          "bytes": 298.19088
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 10036671.992124818,
+          "ns": 99.63462000000007,
+          "bytes": 258.1648
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send-isolated/GET/mixed/mocked-client-boundary",
+      "async": true,
+      "iterations": 100000,
+      "ops": 2182196.281048725,
+      "ns": 458.25392000000005,
+      "bytes": 848.29592,
+      "minBytes": 825.73784,
+      "maxBytes": 857.80704,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2185026.9455337897,
+          "ns": 457.66026,
+          "bytes": 825.73784
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2185801.8095903452,
+          "ns": 457.49802,
+          "bytes": 857.80704
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2182196.281048725,
+          "ns": 458.25392000000005,
+          "bytes": 854.84544
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2125138.6626413143,
+          "ns": 470.55752999999993,
+          "bytes": 848.29592
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/GET/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2161968.356306914,
+          "ns": 462.5414599999999,
+          "bytes": 840.75992
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send-isolated/POST/empty/mocked-client-boundary",
+      "async": true,
+      "iterations": 100000,
+      "ops": 9811059.595417416,
+      "ns": 101.92578999999995,
+      "bytes": 281.12432,
+      "minBytes": 278.82496,
+      "maxBytes": 284.09656,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 9811059.595417416,
+          "ns": 101.92578999999995,
+          "bytes": 284.09656
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 9949428.052153714,
+          "ns": 100.50828999999993,
+          "bytes": 283.09296
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 9789927.730753494,
+          "ns": 102.14579999999998,
+          "bytes": 278.82496
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 9976293.334150057,
+          "ns": 100.23763000000002,
+          "bytes": 281.12432
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/empty/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 9563451.396053512,
+          "ns": 104.56475999999995,
+          "bytes": 279.82296
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send-isolated/POST/mixed/mocked-client-boundary",
+      "async": true,
+      "iterations": 100000,
+      "ops": 2157652.3189260415,
+      "ns": 463.4667,
+      "bytes": 827.95752,
+      "minBytes": 815.15256,
+      "maxBytes": 851.90504,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2185371.086609557,
+          "ns": 457.5881899999998,
+          "bytes": 815.15256
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2157652.3189260415,
+          "ns": 463.4667,
+          "bytes": 827.95752
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2092329.7847350438,
+          "ns": 477.93613000000005,
+          "bytes": 824.6736
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2151718.627157039,
+          "ns": 464.74477999999993,
+          "bytes": 845.01936
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send-isolated/POST/mixed/mocked-client-boundary",
+          "async": true,
+          "iterations": 100000,
+          "ops": 2189554.1233584723,
+          "ns": 456.7139899999999,
+          "bytes": 851.90504
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/bare/fresh-chain/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 447571.9699532047,
+      "ns": 2234.27754,
+      "bytes": 3207.24288,
+      "minBytes": 3197.75512,
+      "maxBytes": 3227.58368,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 455006.1731142512,
+          "ns": 2197.77238,
+          "bytes": 3203.97784
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 447571.9699532047,
+          "ns": 2234.27754,
+          "bytes": 3207.24288
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 437367.2322562672,
+          "ns": 2286.40814,
+          "bytes": 3197.75512
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 409826.1759978513,
+          "ns": 2440.0588800000005,
+          "bytes": 3221.49968
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 466040.3959900504,
+          "ns": 2145.7367400000003,
+          "bytes": 3227.58368
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/bare/get/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 806403.0401265589,
+      "ns": 1240.07469,
+      "bytes": 2700.6608,
+      "minBytes": 2669.4152,
+      "maxBytes": 2719.7616,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 790584.805383794,
+          "ns": 1264.88644,
+          "bytes": 2700.6608
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 738782.9658811556,
+          "ns": 1353.5775,
+          "bytes": 2669.4152
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 806403.0401265589,
+          "ns": 1240.07469,
+          "bytes": 2707.18328
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 816090.9501373162,
+          "ns": 1225.35362,
+          "bytes": 2681.94872
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 812284.2065469782,
+          "ns": 1231.0962,
+          "bytes": 2719.7616
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/bare/post/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 456694.80144124845,
+      "ns": 2189.64612,
+      "bytes": 2904.14232,
+      "minBytes": 2866.70736,
+      "maxBytes": 2917.95648,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 450157.5114637336,
+          "ns": 2221.44466,
+          "bytes": 2866.70736
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 454943.8530133916,
+          "ns": 2198.07344,
+          "bytes": 2917.95648
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 473767.93155360984,
+          "ns": 2110.7380500000004,
+          "bytes": 2904.14232
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 465839.0337473594,
+          "ns": 2146.66425,
+          "bytes": 2897.50512
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 456694.80144124845,
+          "ns": 2189.64612,
+          "bytes": 2905.2804
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/bare/put/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 465049.01351524517,
+      "ns": 2150.31098,
+      "bytes": 2877.43848,
+      "minBytes": 2836.74328,
+      "maxBytes": 2922.50112,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 431254.1268055063,
+          "ns": 2318.81839,
+          "bytes": 2895.57824
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 446189.644841431,
+          "ns": 2241.19948,
+          "bytes": 2871.336
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 472559.82381722203,
+          "ns": 2116.13419,
+          "bytes": 2922.50112
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 465049.01351524517,
+          "ns": 2150.31098,
+          "bytes": 2877.43848
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 478371.4147515517,
+          "ns": 2090.4259100000004,
+          "bytes": 2836.74328
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/bare/patch/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 463813.1130736807,
+      "ns": 2156.0408099999995,
+      "bytes": 2899.92088,
+      "minBytes": 2871.3068,
+      "maxBytes": 2915.558,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 483611.3308587264,
+          "ns": 2067.7762,
+          "bytes": 2894.90744
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 461963.91039995605,
+          "ns": 2164.67126,
+          "bytes": 2899.92088
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 463813.1130736807,
+          "ns": 2156.0408099999995,
+          "bytes": 2906.39032
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 459671.57192467066,
+          "ns": 2175.46627,
+          "bytes": 2871.3068
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 471513.871386425,
+          "ns": 2120.82838,
+          "bytes": 2915.558
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/bare/delete/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 811288.1859354399,
+      "ns": 1232.60762,
+      "bytes": 2704.56368,
+      "minBytes": 2662.00152,
+      "maxBytes": 2721.6976,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 811288.1859354399,
+          "ns": 1232.60762,
+          "bytes": 2704.56368
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 818582.0683491306,
+          "ns": 1221.62461,
+          "bytes": 2721.6976
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 786830.8064970131,
+          "ns": 1270.92126,
+          "bytes": 2662.00152
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 758444.4465192113,
+          "ns": 1318.48813,
+          "bytes": 2663.55464
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 819174.3283085889,
+          "ns": 1220.74138,
+          "bytes": 2717.28472
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/bare/head/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 802358.9030807011,
+      "ns": 1246.32505,
+      "bytes": 2720.83416,
+      "minBytes": 2682.17848,
+      "maxBytes": 2746.63176,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 811552.6335260329,
+          "ns": 1232.2059700000002,
+          "bytes": 2682.17848
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 802358.9030807011,
+          "ns": 1246.32505,
+          "bytes": 2731.49904
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 797122.9536887268,
+          "ns": 1254.51161,
+          "bytes": 2720.83416
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 813528.7487962012,
+          "ns": 1229.21286,
+          "bytes": 2746.63176
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 785252.850946853,
+          "ns": 1273.4751600000002,
+          "bytes": 2711.46776
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/bare/options/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 459338.69137217983,
+      "ns": 2177.0428199999997,
+      "bytes": 2887.24528,
+      "minBytes": 2848.00072,
+      "maxBytes": 2924.42536,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 455407.0619362849,
+          "ns": 2195.83771,
+          "bytes": 2850.17624
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 478616.4874420223,
+          "ns": 2089.35552,
+          "bytes": 2892.97584
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 449157.60289456206,
+          "ns": 2226.3900099999996,
+          "bytes": 2924.42536
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 459338.69137217983,
+          "ns": 2177.0428199999997,
+          "bytes": 2887.24528
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 468015.11024224624,
+          "ns": 2136.68315,
+          "bytes": 2848.00072
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/bare/query/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 469118.35172977817,
+      "ns": 2131.65824,
+      "bytes": 2899.41704,
+      "minBytes": 2864.5624,
+      "maxBytes": 2917.55544,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 465716.6072716544,
+          "ns": 2147.2285599999996,
+          "bytes": 2864.5624
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 485894.77354915376,
+          "ns": 2058.05877,
+          "bytes": 2870.66424
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 473610.1466237812,
+          "ns": 2111.4412500000003,
+          "bytes": 2899.41704
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 469118.35172977817,
+          "ns": 2131.65824,
+          "bytes": 2917.55544
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/bare/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 463429.0073404884,
+          "ns": 2157.82781,
+          "bytes": 2905.04568
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/full/fresh-chain/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 148157.95620484892,
+      "ns": 6749.553149999999,
+      "bytes": 6019.9356,
+      "minBytes": 5911.3772,
+      "maxBytes": 6026.85512,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 147609.11181777398,
+          "ns": 6774.64953,
+          "bytes": 6026.85512
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 148157.95620484892,
+          "ns": 6749.553149999999,
+          "bytes": 6026.12312
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 143619.59342712062,
+          "ns": 6962.83826,
+          "bytes": 6019.9356
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 163402.7509124365,
+          "ns": 6119.84801,
+          "bytes": 5911.3772
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/fresh-chain/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 151996.72088354232,
+          "ns": 6579.0893,
+          "bytes": 5973.74248
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/full/get/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 517799.79782403336,
+      "ns": 1931.24834,
+      "bytes": 3224.83008,
+      "minBytes": 3193.89488,
+      "maxBytes": 3247.59912,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 519887.30091045785,
+          "ns": 1923.4938,
+          "bytes": 3193.89488
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 507852.9891747022,
+          "ns": 1969.07377,
+          "bytes": 3247.59912
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 468823.231653857,
+          "ns": 2133.0001,
+          "bytes": 3224.83008
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 525926.2525066499,
+          "ns": 1901.40727,
+          "bytes": 3229.60384
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/get/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 517799.79782403336,
+          "ns": 1931.24834,
+          "bytes": 3210.37608
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/full/post/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 151082.08182388297,
+      "ns": 6618.91859,
+      "bytes": 5789.08392,
+      "minBytes": 5752.33688,
+      "maxBytes": 5931.01064,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 151924.19059459123,
+          "ns": 6582.23023,
+          "bytes": 5893.71744
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 143945.29194506214,
+          "ns": 6947.083759999999,
+          "bytes": 5931.01064
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 151082.08182388297,
+          "ns": 6618.91859,
+          "bytes": 5752.33688
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 151107.42453320095,
+          "ns": 6617.80851,
+          "bytes": 5779.72664
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/post/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 140748.49831838056,
+          "ns": 7104.87154,
+          "bytes": 5789.08392
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/full/put/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 134757.42954531554,
+      "ns": 7420.7411299999985,
+      "bytes": 5839.59696,
+      "minBytes": 5783.61344,
+      "maxBytes": 5861.42344,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 134200.73117040645,
+          "ns": 7451.52423,
+          "bytes": 5783.61344
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 140236.43265137819,
+          "ns": 7130.81459,
+          "bytes": 5861.42344
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 134757.42954531554,
+          "ns": 7420.7411299999985,
+          "bytes": 5855.85504
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 149658.2667966273,
+          "ns": 6681.889490000001,
+          "bytes": 5839.59696
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/put/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 132667.88871569672,
+          "ns": 7537.61901,
+          "bytes": 5805.34
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/full/patch/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 146358.40107972224,
+      "ns": 6832.54253,
+      "bytes": 5870.87088,
+      "minBytes": 5804.012,
+      "maxBytes": 5905.33824,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 145953.68284811167,
+          "ns": 6851.48864,
+          "bytes": 5905.33824
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 152268.03319186703,
+          "ns": 6567.36663,
+          "bytes": 5804.012
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 145717.24216724868,
+          "ns": 6862.6058600000015,
+          "bytes": 5804.50264
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 147744.60510020435,
+          "ns": 6768.43665,
+          "bytes": 5870.87088
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/patch/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 146358.40107972224,
+          "ns": 6832.54253,
+          "bytes": 5904.44224
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/full/delete/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 539174.2089769788,
+      "ns": 1854.68812,
+      "bytes": 3210.41808,
+      "minBytes": 3197.43896,
+      "maxBytes": 3250.47432,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 542184.2644561004,
+          "ns": 1844.39141,
+          "bytes": 3250.04704
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 520549.3438431275,
+          "ns": 1921.0474699999997,
+          "bytes": 3197.43896
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 542481.8308323466,
+          "ns": 1843.3797099999997,
+          "bytes": 3210.41808
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 529543.4459630939,
+          "ns": 1888.41918,
+          "bytes": 3250.47432
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/delete/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 539174.2089769788,
+          "ns": 1854.68812,
+          "bytes": 3203.4332
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/full/head/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 630066.7844328693,
+      "ns": 1587.1333400000003,
+      "bytes": 3083.25152,
+      "minBytes": 3024.36008,
+      "maxBytes": 3103.68584,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 648817.5656715297,
+          "ns": 1541.2653,
+          "bytes": 3067.43048
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 628987.9210103131,
+          "ns": 1589.85565,
+          "bytes": 3103.68584
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 644473.3545166139,
+          "ns": 1551.65453,
+          "bytes": 3024.36008
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 630066.7844328693,
+          "ns": 1587.1333400000003,
+          "bytes": 3083.25152
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/head/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 603856.3546986529,
+          "ns": 1656.02298,
+          "bytes": 3098.00736
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/full/options/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 149205.13122354803,
+      "ns": 6702.182369999999,
+      "bytes": 5836.59816,
+      "minBytes": 5797.05584,
+      "maxBytes": 5924.45488,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 140621.83464644643,
+          "ns": 7111.27118,
+          "bytes": 5836.59816
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 152703.07874022477,
+          "ns": 6548.65644,
+          "bytes": 5924.45488
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 149673.0137074707,
+          "ns": 6681.23114,
+          "bytes": 5797.05584
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 148541.40171646303,
+          "ns": 6732.12982,
+          "bytes": 5801.29544
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/options/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 149205.13122354803,
+          "ns": 6702.182369999999,
+          "bytes": 5879.79544
+        }
+      ]
+    },
+    {
+      "group": "builder",
+      "name": "RequestBuilder.send/full/query/reused-builder/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 150695.40050211106,
+      "ns": 6635.9026,
+      "bytes": 5817.72848,
+      "minBytes": 5763.5264,
+      "maxBytes": 5914.92816,
+      "samples": [
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 150695.40050211106,
+          "ns": 6635.9026,
+          "bytes": 5914.92816
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 154986.45932900513,
+          "ns": 6452.176559999999,
+          "bytes": 5864.86128
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 152124.82355345966,
+          "ns": 6573.54912,
+          "bytes": 5764.94808
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 147357.4690112179,
+          "ns": 6786.21862,
+          "bytes": 5763.5264
+        },
+        {
+          "group": "builder",
+          "name": "RequestBuilder.send/full/query/reused-builder/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 144317.32784991374,
+          "ns": 6929.174859999999,
+          "bytes": 5817.72848
+        }
+      ]
+    }
+  ]
+}

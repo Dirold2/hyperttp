@@ -53,7 +53,8 @@ specialized. See [Choosing a client](#choosing-a-client) for an objective compar
 ## Installation
 
 Node.js usage requires Node.js 22.19.0 or newer. Hyperttp uses Core 3, plugin 3.x releases
-and `@hyperttp/types@^0.5.0`. Optimized transports are optional, not bundled.
+and `@hyperttp/types@^0.5.8`. The Node transport package is a production dependency;
+Bun, Deno, Undici and protocol-specific transports are installed separately when needed.
 
 ```bash
 npm install hyperttp
@@ -167,6 +168,10 @@ controller.abort();
 await request;
 ```
 
+An options signal and a separate positional signal are combined with `AbortSignal.any()`
+when they differ. Each request gets its own composite signal; the first abort reason is preserved.
+Request options are shallow-copied, not mutated; nested values are not deep-cloned.
+
 Timeouts, aborts, and transport failures reject the request. HTTP error status codes are handled
 differently; see [Responses and HTTP errors](#responses-and-http-errors).
 
@@ -181,6 +186,9 @@ const document = await api.get("document.xml", {
 ```
 
 Supported response hints are `json`, `text`, `xml`, `html`, `buffer`, and `stream`.
+
+`query()` sends the HTTP `QUERY` method; it does not set URL query parameters. Use
+`get(url, { query: ... })` or the builder's `.query(...)` for query-string parameters.
 
 ## Understanding `baseURL`
 
@@ -327,6 +335,10 @@ const client = new HyperClient({
 
 The REST protocol and plugins explicitly supplied through `plugins` or `client.use()` remain
 available.
+
+The preset also registers metrics, retry and crypto, plus auth when configured. Crypto adds a
+SHA-384 `Content-Digest` for non-nullish request bodies by default; this is not an HMAC signature
+or encryption. Digest work is included in full-pipeline body-request benchmarks.
 
 ### Retry, authentication and final settlement
 
@@ -504,8 +516,13 @@ Ky, Axios, ofetch, and Got are comparison references only. They are not Hyperttp
 
 ## Runtime transports
 
-- Node/Bun/Deno try the corresponding optional `@hyperttp/transport-*` package.
-- Without a compatible optional transport, REST uses the built-in Fetch transport.
+- Node first tries optional `@hyperttp/transport-undici`, then the included
+  `@hyperttp/transport-node` Fetch transport.
+- Bun and Deno first try `@hyperttp/transport-bun` and `@hyperttp/transport-deno`, respectively,
+  then the Node package's Fetch transport if the native package is unavailable or incompatible.
+- Browsers use the Fetch entry of `@hyperttp/transport-node` for REST.
+- With `http2: true`, selection requires declared `http/2` support for the requested client/server
+  role; an incompatible Fetch transport is skipped. See [HTTP/2 transport selection](#http2-transport-selection).
 - WebRTC, WebSocket and MQTT require compatible protocol and transport implementations;
   REST/Fetch is not their physical delivery mechanism.
 - Supply a custom transport as the second constructor argument or through `customTransport`.
@@ -554,7 +571,8 @@ Hyperttp is composed from focused packages:
 - `@hyperttp/auth`
 - `@hyperttp/crypto`
 - `@hyperttp/retry`
-- optional `@hyperttp/transport-*` packages
+- `@hyperttp/protocol-rest` and `@hyperttp/transport-node`
+- optional runtime and protocol-specific `@hyperttp/transport-*` packages
 
 ## REST server facade
 
@@ -590,10 +608,6 @@ Handlers receive decoded path `params`, inferred `services`, the REST request fi
 Routing is case-sensitive with exact trailing slashes; literal segments take precedence over parameters independent of registration order. Equal method/pattern registrations (including renamed parameters) are rejected. Unknown paths return 404; a known path with an unregistered method returns 405 with `Allow`. HEAD/OPTIONS must be registered explicitly; no implicit GET fallback or CORS policy is added. Middleware wraps the handler/404/405 response, can short-circuit, and may call `next()` once. Malformed matched path parameters return 400 before route middleware.
 
 Core `onServerRequest`, `onServerResponse`, `onServerError` and `onServerSettled` hooks still wrap this facade. Client auth/cache hooks are not inbound authorization: use server middleware or dedicated server hooks. External protocol namespaces come from registered protocol modules, not from client methods.
-
-## License
-
-MIT
 
 ### External server namespaces
 
@@ -656,6 +670,7 @@ Import REST-specific types from `@hyperttp/protocol-rest`.
 `http2` is contributed to `HyperClientOptions` by a runtime transport package. Import the package that provides the selected HTTP/2 transport before configuring the client; for Node.js and Bun shared REST + gRPC listeners, use `@hyperttp/transport-node`:
 
 ```ts
+import { HyperClient } from "hyperttp";
 import "@hyperttp/transport-node";
 
 const client = new HyperClient({ http2: true });
@@ -664,5 +679,37 @@ const client = new HyperClient({ http2: true });
 Use `@hyperttp/transport-deno` in Deno for native REST and the type augmentation. For gRPC or a shared REST + gRPC listener, automatic selection loads `Http2Transport` from `@hyperttp/transport-node`; `hyperttp` installs it in production, while direct HyperCore users must install it themselves. This keeps transport-specific configuration out of the base `@hyperttp/types` package.
 
 The setting is inherited by `client.extend(...)` and applies to
-`client.server(...).start()` / `client.listen(...)`. It selects the native HTTP/2 transport for REST and gRPC without replacing or modifying Node's `globalThis.fetch`; code that calls global fetch still uses its own dispatcher.
+`client.server(...).start()` / `client.listen(...)`. It requires a compatible HTTP/2 transport for REST and gRPC without replacing or modifying Node's `globalThis.fetch`; code that calls global fetch still uses its own dispatcher.
 Use an explicit `customTransport` when the HTTP/2 transport needs custom TLS options.
+
+## Performance and benchmarks
+
+The reproducible [public API benchmark](scripts/bench-all.md) separates throughput from sampled
+allocation and documents inputs, warmup, runtime, measurement boundaries and raw rounds.
+A smaller [client-overhead benchmark](scripts/bench-client.md) is also retained.
+These are repository tools; they are not included in the npm package.
+
+The route index removes the measured linear scan on larger route tables, at the cost of more
+registration work. Shortcut and builder changes preserve options snapshots and cancellation
+semantics; they do not demonstrate a universal end-to-end speedup. Fixed-transport benchmarks
+exclude network I/O, and sampled B/op is an estimate, not an exact allocation budget or retained heap.
+
+## Release checks
+
+After the checks above, inspect both packaging layouts:
+
+```sh
+npm pack . --dry-run --ignore-scripts
+npm pack ./dist --dry-run --ignore-scripts
+```
+
+The root package points to `dist/`; `npm run pub` uses the generated distribution manifest.
+Neither command above publishes anything. Russian documentation stays in `lang/ru/` in the
+repository and must not be copied into `dist` or the published tarball.
+CI creates `v<package.json version>` only after every check succeeds on a push to `main`;
+PR and manual runs do not create tags, and existing tags are left unchanged.
+Tags pushed with `GITHUB_TOKEN` do not trigger another workflow run.
+
+## License
+
+MIT

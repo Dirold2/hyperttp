@@ -1,6 +1,7 @@
+import type {} from "./vitest.js";
 import "@hyperttp/transport-node";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, inject, it, vi } from "vitest";
 import { HyperClient, RequestBuilder, type HyperTransport } from "../src/index.js";
 import { RestProtocol, RestSender, RestReceiver } from "@hyperttp/protocol-rest";
 import type { HyperClientOptions, HyperProtocol } from "@hyperttp/types";
@@ -203,6 +204,31 @@ describe("HyperClient", () => {
     const res = await client.get<string>(`${BASE}/get`);
     expect(res).toContain("method=GET");
   });
+
+  it.each(["get", "delete"] as const)(
+    "supports %s without options and with an explicit signal",
+    async (method) => {
+      const signals: (AbortSignal | undefined)[] = [];
+      const shortcutClient = new HyperClient(
+        { builtInPlugins: false },
+        successfulTransport((signal) => signals.push(signal)),
+      );
+      const controller = new AbortController();
+      try {
+        expect(await shortcutClient[method]("https://example.test/resource")).toBe("ok");
+        expect(
+          await shortcutClient[method](
+            "https://example.test/resource",
+            undefined,
+            controller.signal,
+          ),
+        ).toBe("ok");
+        expect(signals).toEqual([undefined, controller.signal]);
+      } finally {
+        await shortcutClient.destroy();
+      }
+    },
+  );
 
   it("honors shortcut redirect options", async () => {
     const res = await client.get<string>(`${BASE}/status/302`, {
@@ -506,7 +532,7 @@ describe("HyperClient", () => {
     },
   );
 
-  it("adds a SHA-256 Content-Digest header for requests with a body", async () => {
+  it("adds a default SHA-384 Content-Digest header for requests with a body", async () => {
     let digest: string | string[] | undefined;
     const cryptoClient = new HyperClient(
       {},
@@ -530,7 +556,9 @@ describe("HyperClient", () => {
 
     try {
       await cryptoClient.post("http://example.test/resource", "hello-body");
-      expect(digest).toBe("sha-256=:cgwC2aoQz0zjMSckFIJqaLK/Z+CWziQx8cpgcGDwsK0=:");
+      expect(digest).toBe(
+        "sha-384=:qE9zh7z7DkZ0JIachn0tDZnxm3F3GrmKQuh5CRldl6AMMxEokQUKjqiWGy1JnLEJ:",
+      );
     } finally {
       await cryptoClient.destroy();
     }
@@ -576,6 +604,62 @@ describe("HyperClient", () => {
       }
     },
   );
+
+  it("does not mutate frozen options passed directly to _execute", async () => {
+    const optionSignal = new AbortController().signal;
+    const options = Object.freeze({ signal: optionSignal, timeout: 5000 });
+    const requestClient = new HyperClient({ builtInPlugins: false }, successfulTransport());
+    try {
+      expect(await requestClient._execute("GET", "http://example.test/resource", options)).toBe(
+        "ok",
+      );
+      expect(Reflect.ownKeys(options)).toEqual(["signal", "timeout"]);
+      expect(options.signal).toBe(optionSignal);
+    } finally {
+      await requestClient.destroy();
+    }
+  });
+
+  it("snapshots shortcut options and preserves body overrides without mutating the caller", async () => {
+    const bodies: string[] = [];
+    const requestClient = new HyperClient(
+      { builtInPlugins: false },
+      {
+        async execute(request) {
+          bodies.push(new TextDecoder().decode(request.body as Uint8Array));
+          return {
+            status: 200,
+            headers: { "content-type": "text/plain" },
+            body: new TextEncoder().encode("ok"),
+          };
+        },
+      },
+    );
+    const options = { body: "original", responseType: "text" as const };
+    try {
+      const first = requestClient.post("http://example.test/resource", undefined, options);
+      options.body = "changed";
+      await first;
+      await requestClient.post("http://example.test/resource", "override", Object.freeze(options));
+      expect(bodies).toEqual(["original", "override"]);
+      expect(options).toEqual({ body: "changed", responseType: "text" });
+    } finally {
+      await requestClient.destroy();
+    }
+  });
+
+  it("rejects URL preparation failures without throwing synchronously", async () => {
+    const requestClient = new HyperClient(
+      { builtInPlugins: false, baseURL: "not-a-valid-url" },
+      successfulTransport(),
+    );
+    try {
+      await expect(requestClient._execute("GET", "/resource")).rejects.toThrow();
+      await expect(requestClient.get("/resource")).rejects.toThrow();
+    } finally {
+      await requestClient.destroy();
+    }
+  });
 
   it.each(["get", "delete"] as const)(
     "%s accepts an AbortSignal as its second argument",
@@ -658,6 +742,45 @@ describe("HyperClient", () => {
       await signalClient.destroy();
     }
   });
+
+  it.each(["options", "argument"] as const)(
+    "preserves the first abort reason from the %s signal for independent requests",
+    async (source) => {
+      const optionController = new AbortController();
+      const argumentController = new AbortController();
+      const signals: AbortSignal[] = [];
+      const signalClient = new HyperClient(
+        { builtInPlugins: false },
+        successfulTransport((signal) => {
+          expect(signal).toBeDefined();
+          signals.push(signal!);
+        }),
+      );
+      try {
+        for (let index = 0; index < 2; index++) {
+          await signalClient.get(
+            "http://example.test/resource",
+            { signal: optionController.signal },
+            argumentController.signal,
+          );
+        }
+        expect(signals).toHaveLength(2);
+        expect(signals[0]).not.toBe(signals[1]);
+        const first = source === "options" ? optionController : argumentController;
+        const second = source === "options" ? argumentController : optionController;
+        const reason = new Error("First cancellation");
+        first.abort(reason);
+        for (const signal of signals) {
+          expect(signal.aborted).toBe(true);
+          expect(signal.reason).toBe(reason);
+        }
+        second.abort(new Error("Later cancellation"));
+        for (const signal of signals) expect(signal.reason).toBe(reason);
+      } finally {
+        await signalClient.destroy();
+      }
+    },
+  );
 
   it("performs HEAD request", async () => {
     const res = await client.head(`${BASE}/json`);
@@ -830,6 +953,60 @@ describe("RequestBuilder", () => {
   it("sends GET request", async () => {
     const res = await new RequestBuilder(`${BASE}/json`, client).get().send<{ ok: boolean }>();
     expect(res.ok).toBe(true);
+  });
+
+  it.each(["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "QUERY"] as const)(
+    "preserves %s body property semantics and creates fresh options on every send",
+    async (method) => {
+      const execute = vi.spyOn(client, "_execute").mockResolvedValue("ok");
+      try {
+        const builder = client.request("https://example.test/").method(method);
+        await builder.send();
+        const empty = execute.mock.calls[0]![2]!;
+        expect(Object.hasOwn(empty, "body")).toBe(
+          ["POST", "PUT", "PATCH", "OPTIONS"].includes(method),
+        );
+        expect(empty.body).toBeUndefined();
+        const body = { value: "payload" };
+        builder.body(body);
+        await builder.send();
+        const populated = execute.mock.calls[1]![2]!;
+        expect(populated).not.toBe(empty);
+        expect(populated.body).toBe(body);
+        expect(empty.body).toBeUndefined();
+      } finally {
+        execute.mockRestore();
+      }
+    },
+  );
+
+  it("omits empty query values and snapshots query arrays independently on each send", async () => {
+    const execute = vi.spyOn(client, "_execute").mockResolvedValue("ok");
+    try {
+      const tags = ["a", null, "b", undefined];
+      const builder = client.request("https://example.test/").query({
+        tags,
+        omitted: null,
+        empty: [],
+        nullish: [null, undefined],
+        zero: 0,
+        disabled: false,
+        blank: "",
+      });
+      await builder.send();
+      const first = execute.mock.calls[0]![2]!.query;
+      expect(first).toEqual({ tags: ["a", "b"], zero: 0, disabled: false, blank: "" });
+      tags.push("c");
+      await builder.send();
+      const second = execute.mock.calls[1]![2]!.query;
+      expect(second).toEqual({ tags: ["a", "b", "c"], zero: 0, disabled: false, blank: "" });
+      expect(second).not.toBe(first);
+      expect(first?.tags).toEqual(["a", "b"]);
+      await client.request("https://example.test/").query({ empty: [], skip: null }).send();
+      expect(Object.hasOwn(execute.mock.calls[2]![2]!, "query")).toBe(false);
+    } finally {
+      execute.mockRestore();
+    }
   });
 
   it("sends POST with JSON body", async () => {

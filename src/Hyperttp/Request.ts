@@ -1,3 +1,4 @@
+import { FormParams } from "hformen";
 import type { HttpMethod } from "@hyperttp/protocol-rest";
 import type { RequestQuery } from "./Utils/query.js";
 
@@ -234,7 +235,7 @@ export default class Request {
    * @returns Query string or empty string.
    */
   getQueryAsString(): string {
-    const params = new URLSearchParams();
+    const params = new FormParams();
 
     for (const [key, value] of Object.entries(this.query)) {
       if (value === undefined || value === null) continue;
@@ -264,7 +265,9 @@ export default class Request {
     }
 
     if (this.bodyType === "form") {
-      return new URLSearchParams(this._bodyData as any).toString();
+      return new FormParams(
+        this._bodyData as ConstructorParameters<typeof FormParams>[0],
+      ).toString();
     }
 
     return JSON.stringify(this._bodyData);

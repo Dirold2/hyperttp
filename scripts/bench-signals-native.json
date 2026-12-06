@@ -1,0 +1,185 @@
+{
+  "runtime": "v26.13.1",
+  "platform": "linux",
+  "arch": "x64",
+  "iterations": 50000,
+  "rounds": 5,
+  "warmup": 1000,
+  "samplingInterval": 32768,
+  "results": [
+    {
+      "group": "client",
+      "name": "AbortSignal.single-signal/native/awaited",
+      "async": true,
+      "iterations": 50000,
+      "ops": 7097361.030832074,
+      "ns": 140.89743999999996,
+      "bytes": 97.06464,
+      "minBytes": 89.85024,
+      "maxBytes": 112.14912,
+      "samples": [
+        {
+          "group": "client",
+          "name": "AbortSignal.single-signal/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 7010420.2887171535,
+          "ns": 142.64479999999992,
+          "bytes": 97.06464
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.single-signal/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 7097361.030832074,
+          "ns": 140.89743999999996,
+          "bytes": 109.52544
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.single-signal/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 7170931.339049524,
+          "ns": 139.45189999999997,
+          "bytes": 89.85024
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.single-signal/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 6538493.02382026,
+          "ns": 152.94043999999985,
+          "bytes": 95.75232
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.single-signal/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 7214371.14274629,
+          "ns": 138.61221999999998,
+          "bytes": 112.14912
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "AbortSignal.combined-signals/native/awaited",
+      "async": true,
+      "iterations": 50000,
+      "ops": 342099.2573353539,
+      "ns": 2923.12824,
+      "bytes": 1800.37072,
+      "minBytes": 1753.124,
+      "maxBytes": 1855.46288,
+      "samples": [
+        {
+          "group": "client",
+          "name": "AbortSignal.combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 347781.186288443,
+          "ns": 2875.371179999999,
+          "bytes": 1753.124
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 344766.9286267849,
+          "ns": 2900.51022,
+          "bytes": 1800.37072
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 316427.5621873822,
+          "ns": 3160.28096,
+          "bytes": 1799.716
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 320189.79826633877,
+          "ns": 3123.1476,
+          "bytes": 1815.45168
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 342099.2573353539,
+          "ns": 2923.12824,
+          "bytes": 1855.46288
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "AbortSignal.fresh-combined-signals/native/awaited",
+      "async": true,
+      "iterations": 50000,
+      "ops": 255456.23871138878,
+      "ns": 3914.5648000000006,
+      "bytes": 2532.06032,
+      "minBytes": 2484.14784,
+      "maxBytes": 2553.07696,
+      "samples": [
+        {
+          "group": "client",
+          "name": "AbortSignal.fresh-combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 262714.97388339933,
+          "ns": 3806.406560000001,
+          "bytes": 2553.07696
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.fresh-combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 255456.23871138878,
+          "ns": 3914.5648000000006,
+          "bytes": 2532.06032
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.fresh-combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 256417.24805388667,
+          "ns": 3899.89366,
+          "bytes": 2545.8552
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.fresh-combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 240980.66716211007,
+          "ns": 4149.71048,
+          "bytes": 2493.95552
+        },
+        {
+          "group": "client",
+          "name": "AbortSignal.fresh-combined-signals/native/awaited",
+          "async": true,
+          "iterations": 50000,
+          "ops": 254959.7446608753,
+          "ns": 3922.1877999999992,
+          "bytes": 2484.14784
+        }
+      ]
+    }
+  ]
+}

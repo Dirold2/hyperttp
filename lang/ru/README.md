@@ -1,6 +1,6 @@
 # Hyperttp
 
-**HTTP-клиент с привычным Axios-like API и встроенными политиками выполнения запросов.**
+**Типизированный клиентский и серверный фасад над HyperCore с расширяемыми политиками запросов и REST-маршрутизацией.**
 
 > [English](https://github.com/dirold2/hyperttp) | Русский
 
@@ -53,8 +53,9 @@ Hyperttp не лучше любого клиента во всех сценар�
 
 ## Установка
 
-Требуется Node.js 22.19.0 или новее. Hyperttp использует Core 3, плагины 3.x и
-`@hyperttp/types@^0.5.0`. Оптимизированные транспорты опциональны и не входят в пакет.
+Для работы в Node.js требуется версия 22.19.0 или новее. Hyperttp использует Core 3, плагины 3.x и
+`@hyperttp/types@^0.5.8`. Пакет Node-транспорта входит в production-зависимости;
+транспорты Bun, Deno, Undici и отдельных протоколов устанавливаются отдельно при необходимости.
 
 ```bash
 npm install hyperttp
@@ -168,6 +169,10 @@ controller.abort();
 await request;
 ```
 
+Если сигнал в опциях и позиционный сигнал различаются, они объединяются через
+`AbortSignal.any()`. Каждый запрос получает отдельный составной сигнал с первой причиной отмены.
+Опции запроса поверхностно копируются без изменения исходного объекта; вложенные значения не клонируются.
+
 Таймаут, отмена и ошибки транспорта отклоняют Promise. HTTP-коды ошибок обрабатываются иначе — это
 описано в разделе [Ответы и HTTP-ошибки](#ответы-и-http-ошибки).
 
@@ -182,6 +187,9 @@ const document = await api.get("document.xml", {
 ```
 
 Поддерживаются `json`, `text`, `xml`, `html`, `buffer` и `stream`.
+
+`query()` отправляет HTTP-метод `QUERY`, а не добавляет URL-параметры. Для query string
+используйте `get(url, { query: ... })` или `.query(...)` у builder.
 
 ## Как работает `baseURL`
 
@@ -505,8 +513,13 @@ Ky, Axios, ofetch и Got используются только для сравн
 
 ## Транспорты выполнения
 
-- Node/Bun/Deno проверяют соответствующий опциональный пакет `@hyperttp/transport-*`.
-- Без совместимого optional transport REST использует встроенный Fetch fallback.
+- Node сначала проверяет опциональный `@hyperttp/transport-undici`, затем Fetch-транспорт
+  из включённого в зависимости `@hyperttp/transport-node`.
+- Bun и Deno сначала проверяют `@hyperttp/transport-bun` и `@hyperttp/transport-deno` соответственно,
+  затем Fetch-транспорт Node-пакета, если нативный пакет отсутствует или несовместим.
+- В браузере REST использует Fetch entry пакета `@hyperttp/transport-node`.
+- При `http2: true` требуется заявленная поддержка `http/2` для клиентской или серверной роли;
+  несовместимый Fetch-транспорт пропускается.
 - WebRTC, WebSocket и MQTT требуют совместимых protocol/transport implementations:
   REST/Fetch не является механизмом их физической доставки.
 - Custom transport передаётся вторым аргументом конструктора или через `customTransport`.
@@ -555,7 +568,8 @@ Hyperttp состоит из сфокусированных пакетов:
 - `@hyperttp/auth`
 - `@hyperttp/crypto`
 - `@hyperttp/retry`
-- опциональные `@hyperttp/transport-*`
+- `@hyperttp/protocol-rest` и `@hyperttp/transport-node`
+- опциональные runtime- и protocol-specific `@hyperttp/transport-*`
 
 ## REST server facade
 
@@ -608,6 +622,7 @@ Core server hooks оборачивают facade; клиентский auth/cache
 `http2` добавляется в `HyperClientOptions` runtime-пакетом транспорта. До настройки клиента импортируйте пакет, который предоставляет выбранный HTTP/2 transport; для Node.js и общего REST + gRPC listener-а в Bun используйте `@hyperttp/transport-node`:
 
 ```ts
+import { HyperClient } from "hyperttp";
 import "@hyperttp/transport-node";
 
 const client = new HyperClient({ http2: true });
@@ -616,8 +631,42 @@ const client = new HyperClient({ http2: true });
 В Deno используйте `@hyperttp/transport-deno` для нативного REST и расширения типов. Для gRPC или общего REST + gRPC listener-а автоматический выбор загружает `Http2Transport` из `@hyperttp/transport-node`; пакет `hyperttp` устанавливает его в production, а пользователи прямого HyperCore должны установить его сами. Это оставляет transport-специфичную конфигурацию вне базового пакета `@hyperttp/types`.
 
 Опция наследуется через `client.extend(...)` и действует на
-`client.server(...).start()` / `client.listen(...)`. Она выбирает нативный HTTP/2 transport для REST и gRPC, не заменяя и не изменяя Node `globalThis.fetch`: код с глобальным fetch продолжает использовать свой dispatcher.
+`client.server(...).start()` / `client.listen(...)`. Она требует совместимый HTTP/2 transport для REST и gRPC, не заменяя и не изменяя Node `globalThis.fetch`: код с глобальным fetch продолжает использовать свой dispatcher.
 Для специальных TLS-настроек HTTP/2 передайте явный `customTransport`.
+
+## Crypto по умолчанию
+
+Встроенный preset регистрирует crypto: для тела, отличного от `null` и `undefined`,
+добавляется SHA-384 `Content-Digest`. Это не HMAC-подпись и не шифрование.
+Хеширование учитывается в full-pipeline бенчмарках запросов с телом.
+
+## Производительность и бенчмарки
+
+[Бенчмарк публичного API](../../scripts/bench-all.md) описывает входные данные, прогрев,
+runtime, границы измерений и исходные результаты. Сохранён также
+[небольшой бенчмарк клиентских накладных расходов](../../scripts/bench-client.md).
+Эти инструменты остаются в репозитории и не входят в npm-пакет.
+
+Индекс маршрутов устраняет измеренное линейное сканирование больших таблиц ценой дополнительной
+работы при регистрации. Изменения shortcuts и builder сохраняют снимки опций и семантику отмены,
+но не подтверждают универсального ускорения end-to-end. Измерения с фиксированным транспортом
+исключают сеть; sampled B/op — статистическая оценка, не точный бюджет аллокаций или retained heap.
+
+## Проверки перед выпуском
+
+После проверок выше проверьте оба варианта упаковки:
+
+```sh
+npm pack . --dry-run --ignore-scripts
+npm pack ./dist --dry-run --ignore-scripts
+```
+
+Корневой manifest ссылается на `dist/`; `npm run pub` использует manifest собранного дистрибутива.
+Команды выше ничего не публикуют. Русская документация остаётся в `lang/ru/` в репозитории
+и не должна попадать в `dist` или публикуемый tarball.
+CI создаёт `v<версия из package.json>` только после всех успешных проверок push в `main`.
+PR и ручной запуск не создают теги; существующий тег не изменяется.
+Тег, отправленный через `GITHUB_TOKEN`, не запускает другой workflow.
 
 ## Лицензия
 

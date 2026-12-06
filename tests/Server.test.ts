@@ -100,6 +100,29 @@ describe("optional server facade", () => {
     await core.destroy();
   });
 
+  it("backtracks from literal dead ends and preserves per-method parameter names", async () => {
+    const { core, request } = fixture();
+    const server = core.server(0);
+    server.rest.get("/users/me/detail", () => ({ body: "static" }));
+    server.rest.get("/users/:id/profile", ({ params }) => ({ body: params.id }));
+    server.rest.post("/users/:name/profile", ({ params }) => ({ body: params.name }));
+    server.rest.get("/:group/:id/settings", ({ params }) => ({ body: params.group }));
+    await server.start();
+    try {
+      expect((await request("/users/me/detail")).body).toEqual(Buffer.from("static"));
+      expect((await request("/users/me/profile")).body).toEqual(Buffer.from("me"));
+      expect((await request("/users/alice/profile", "POST")).body).toEqual(Buffer.from("alice"));
+      expect((await request("/users/me/settings")).body).toEqual(Buffer.from("users"));
+      const disallowed = await request("/users/me/profile", "DELETE");
+      expect(disallowed.status).toBe(405);
+      expect(disallowed.headers.Allow).toBe("GET, POST");
+      expect((await request("/users/me/missing")).status).toBe(404);
+      expect((await request("/users//profile")).status).toBe(404);
+    } finally {
+      await core.destroy();
+    }
+  });
+
   it("supports incoming and outgoing middleware and short circuit", async () => {
     const { core, request } = fixture();
     const server = core.server(0);

@@ -1,3 +1,4 @@
+import type {} from "./vitest.js";
 import type { AddressInfo } from "node:net";
 import type { TestProject } from "vitest/node";
 import { createBenchmarkServer } from "./benchmarkServer.js";

@@ -28,15 +28,30 @@ import { withAuth } from "@hyperttp/auth";
 
 import { createServer, type HyperServer, type ServerOptions } from "../Server/HyperServer.js";
 
+/**
+ * @ru Параметры REST-запроса с выбором формата ответа для shortcut-методов.
+ * @en REST request options with a response format override for shortcut methods.
+ */
 export type ShortcutRequestOptions = RestRequestOptions & {
+  /**
+   * @ru Формат ответа, передаваемый плагинам через метаданные запроса.
+   * @en Response format forwarded to plugins through request metadata.
+   */
   responseType?: ResponseType;
 };
 
 declare module "@hyperttp/types" {
   interface HyperClientOptions {
-    /** Base URL used to resolve relative URLs passed to high-level client methods. */
+    /**
+     * @ru Базовый URL для разрешения адресов высокоуровневых методов; без него адрес передаётся как есть.
+     * @en Base URL for high-level methods; when absent, URLs are forwarded unchanged.
+     */
     baseURL?: string;
-    /** Disable automatic registration of built-in HyperClient plugins. */
+    /**
+     * @ru При false отключает автоматическую регистрацию встроенных плагинов клиента.
+     * @en Set to false to disable automatic registration of the client's built-in plugins.
+     * @defaultValue true
+     */
     builtInPlugins?: boolean;
   }
 }
@@ -52,51 +67,34 @@ declare module "@hyperttp/types" {
 // oxlint-disable-next-line no-unsafe-declaration-merging
 export interface HyperClient extends HyperProtocols {}
 
+/**
+ * @ru Клиент с REST-shortcut-методами и пространствами имён протоколов, делегированными ядру.
+ * @en Client with REST shortcuts and protocol namespaces delegated to the core.
+ */
 export class HyperClient {
   private readonly _engine: HyperCore;
   private readonly _config: HyperClientOptions;
   private readonly _transport?: HyperTransport;
 
-  private normalizeShortcutOptions(
-    optionsOrResponseType?: ShortcutRequestOptions | ResponseType,
-    body?: unknown,
-  ): ShortcutRequestOptions | undefined {
-    const options =
-      typeof optionsOrResponseType === "string"
-        ? { responseType: optionsOrResponseType }
-        : optionsOrResponseType;
-
-    return body === undefined ? options : { ...options, body };
-  }
-
+  /**
+   * @ru Проверяет, является ли значение AbortSignal текущего окружения.
+   * @en Checks whether a value is an AbortSignal from the current realm.
+   * @param value - Value received through a shortcut overload.
+   * @returns Whether the current realm's AbortSignal constructor recognizes the value.
+   */
   private isAbortSignal(value: unknown): value is AbortSignal {
     return typeof AbortSignal !== "undefined" && value instanceof AbortSignal;
   }
 
-  private normalizeNoBodyShortcutOptions(
-    optionsOrResponseType?: ShortcutRequestOptions | ResponseType | AbortSignal,
-  ): { options: ShortcutRequestOptions | undefined; signal?: AbortSignal } {
-    if (this.isAbortSignal(optionsOrResponseType)) {
-      return { options: undefined, signal: optionsOrResponseType };
-    }
-
-    return { options: this.normalizeShortcutOptions(optionsOrResponseType) };
-  }
-
-  private normalizeBodyShortcutOptions(
-    optionsOrResponseType?: ShortcutRequestOptions | ResponseType | AbortSignal,
-    body?: unknown,
-  ): { options: ShortcutRequestOptions | undefined; signal?: AbortSignal } {
-    if (this.isAbortSignal(optionsOrResponseType)) {
-      return {
-        options: this.normalizeShortcutOptions(undefined, body),
-        signal: optionsOrResponseType,
-      };
-    }
-
-    return { options: this.normalizeShortcutOptions(optionsOrResponseType, body) };
-  }
-
+  /**
+   * @ru Объединяет разные сигналы отмены в новый сигнал для каждого запроса.
+   * Единственный сигнал или одинаковые сигналы возвращаются без обёртки.
+   * @en Combines distinct cancellation signals into a fresh signal per request.
+   * A single signal or identical signals are returned without wrapping.
+   * @param optionSignal - Cancellation signal from request options.
+   * @param signal - Additional positional cancellation signal.
+   * @returns The existing signal, undefined, or an AbortSignal.any composite retaining the first abort reason.
+   */
   private combineSignals(
     optionSignal?: AbortSignal,
     signal?: AbortSignal,
@@ -109,11 +107,13 @@ export class HyperClient {
   }
 
   /**
-   * @ru Создаёт экземпляр HyperClient и регистрирует REST-протокол.
-   * Плагины передаются через config.plugins или регистрируются вручную через use().
-   * @en Creates a HyperClient instance and registers the REST protocol.
-   * Plugins are passed via config.plugins or registered manually via use().
-   * @param config - Client configuration options.
+   * @ru Создаёт ядро, объединяет настройки с defaults и подключает встроенные плагины, если они не отключены.
+   * Сохраняет настроенный REST-протокол; при его отсутствии регистрирует стандартный.
+   * @en Creates the core, merges settings with defaults, and registers built-in plugins unless disabled.
+   * Preserves an existing REST protocol registration, otherwise registering the default.
+   * @param config - Client and core options merged with defaultConfig.
+   * @param transport - Optional transport forwarded to the core without cloning.
+   * @throws {TypeError} If a protocol namespace conflicts with the client API.
    */
   constructor(config: HyperClientOptions = defaultConfig, transport?: HyperTransport) {
     this._config = deepMerge(
@@ -136,13 +136,21 @@ export class HyperClient {
   }
 
   /**
-   * @ru Подключает стандартный набор плагинов клиента.
-   * @en Registers the client's built-in plugin set.
+   * @ru Регистрирует реализацию протокола в ядре.
+   * @en Registers a protocol implementation with the core.
+   * @typeParam P - Protocol identifier.
+   * @param protocol - Protocol implementation forwarded unchanged.
    */
   private registerProtocol<P extends HyperProtocolName>(protocol: AnyHyperProtocol<P>): void {
     this._engine.registerProtocol(protocol);
   }
 
+  /**
+   * @ru Создаёт встроенные плагины для этого клиента в порядке регистрации.
+   * Auth добавляется только при наличии настроек; parser не добавляется при responseConverter: false.
+   * @en Creates built-in plugins for this client in registration order.
+   * Auth requires configuration; parser is omitted when responseConverter is false.
+   */
   private useDefaultPlugins(): void {
     this.use(createRetryPlugin());
     this.use(withInterceptors(this._config.interceptors));
@@ -166,6 +174,7 @@ export class HyperClient {
    * пространства имён должны быть доступны на клиенте.
    * @en Returns names of built-in and configured protocols whose namespaces
    * should be exposed on the client.
+   * @returns A fresh set of unique protocol names in insertion order.
    */
   private getProtocolNamespaceNames(): Set<HyperProtocolName> {
     const names = new Set<HyperProtocolName>(["rest", ...KNOWN_PROTOCOLS]);
@@ -192,6 +201,7 @@ export class HyperClient {
    * после установки @hyperttp/protocol-grpc доступен client.grpc.call(...).
    * @en Delegates core protocol namespaces to the client. External protocol
    * packages augment HyperProtocols, making client.grpc.call(...) available.
+   * @throws {TypeError} If a namespace name already exists on the client or its prototype.
    */
   private exposeProtocolNamespaces(): void {
     for (const protocol of this.getProtocolNamespaceNames()) {
@@ -230,7 +240,7 @@ export class HyperClient {
   /**
    * @ru Возвращает имя зарегистрированного протокола.
    * @en Returns the name of a registered protocol.
-   * @param protocol - Идентификатор протокола; по умолчанию `rest`.
+   * @param protocol - Protocol identifier; defaults to `rest`.
    * @returns Promise resolving to the protocol name.
    */
   public async getProtocolName(protocol?: HyperProtocolName): Promise<string> {
@@ -240,7 +250,7 @@ export class HyperClient {
   /**
    * @ru Возвращает имя receiver зарегистрированного протокола.
    * @en Returns the name of a registered protocol receiver.
-   * @param protocol - Идентификатор протокола; по умолчанию `rest`.
+   * @param protocol - Protocol identifier; defaults to `rest`.
    * @returns Promise resolving to the receiver name.
    */
   public async getReceiverName(protocol?: HyperProtocolName): Promise<string> {
@@ -250,13 +260,20 @@ export class HyperClient {
   /**
    * @ru Возвращает имя sender зарегистрированного протокола.
    * @en Returns the name of a registered protocol sender.
-   * @param protocol - Идентификатор протокола; по умолчанию `rest`.
+   * @param protocol - Protocol identifier; defaults to `rest`.
    * @returns Promise resolving to the sender name.
    */
   public async getSenderName(protocol?: HyperProtocolName): Promise<string> {
     return this._engine.getSenderName(protocol);
   }
 
+  /**
+   * @ru Разрешает URL относительно baseURL либо возвращает исходную строку.
+   * @en Resolves a URL against baseURL or returns the original string.
+   * @param url - Absolute or relative request URL.
+   * @returns The resolved URL when baseURL is configured; otherwise the original value.
+   * @throws {TypeError} If URL construction fails with a configured baseURL.
+   */
   private resolveUrl(url: string): string {
     return this._config.baseURL ? new URL(url, this._config.baseURL).toString() : url;
   }
@@ -268,9 +285,10 @@ export class HyperClient {
    * @param method - HTTP method.
    * @param url - Request URL.
    * @param options - Optional request options (headers, query, body, timeout).
-   * @param signal - Optional abort signal.
-   * @returns Promise resolving to the parsed response body.
-   * @internal Used by RequestBuilder to bypass the public API double-pass
+   * @param signal - Additional abort signal combined with options.signal.
+   * @param metadata - Per-request metadata forwarded to core plugins.
+   * @returns Promise resolving to the response data; preparation and core failures reject it.
+   * @internal Used by RequestBuilder and shortcuts; options are shallow-copied before dispatch.
    */
   public async _execute<T>(
     method: HttpMethod,
@@ -295,8 +313,22 @@ export class HyperClient {
     return response.data;
   }
 
-  /** Creates a server facade without opening a port. Services remain application-owned. */
+  /**
+   * @ru Создаёт серверный фасад без открытия порта; сервисы остаются собственностью приложения.
+   * @en Creates a server facade without opening a port; services remain application-owned.
+   * @typeParam S - Application service container.
+   * @param options - Routing, listener, and service options.
+   * @returns A facade bound to this client's core; call start() to listen.
+   */
   public server<S = Record<never, never>>(options: ServerOptions<S>): HyperServer<S>;
+  /**
+   * @ru Создаёт серверный фасад для указанного порта без запуска прослушивания.
+   * @en Creates a server facade for a port without starting a listener.
+   * @typeParam S - Application service container.
+   * @param port - Listener port forwarded to the server facade.
+   * @param options - Additional listener, routing, and application-owned service options.
+   * @returns A facade bound to this client's core; call start() to listen.
+   */
   public server<S = Record<never, never>>(
     port: number,
     options?: Omit<ServerOptions<S>, "port">,
@@ -314,7 +346,7 @@ export class HyperClient {
   /**
    * @ru Запускает REST-сервер.
    * @en Starts a REST server.
-   * @param options - Параметры прослушивания и необязательный REST-обработчик.
+   * @param options - Listener options and an optional REST handler.
    * @returns Promise resolving to the running server handle.
    */
   public listen(
@@ -324,7 +356,8 @@ export class HyperClient {
   /**
    * @ru Запускает сервер для указанного протокола.
    * @en Starts a server for the specified protocol.
-   * @param options - Параметры прослушивания и необязательный обработчик протокола.
+   * @typeParam P - Protocol identifier.
+   * @param options - Listener options and an optional protocol handler.
    * @returns Promise resolving to the running server handle.
    */
   public listen<P extends HyperProtocolName>(
@@ -344,13 +377,37 @@ export class HyperClient {
     } as HyperServerListenOptions<"rest">);
   }
 
+  /**
+   * @ru Нормализует перегрузки shortcut-методов без промежуточной обёртки аргументов.
+   * @en Normalizes shortcut overloads without an intermediate argument wrapper.
+   * @param method - HTTP method forwarded to request execution.
+   * @param url - Request URL, resolved during execution.
+   * @param options - Request options, response type, or positional cancellation signal.
+   * @param signal - Explicit signal, taking precedence over a positional signal.
+   * @param body - Defined values override options.body; undefined preserves it.
+   * @returns The request promise; caller-owned options are never mutated.
+   */
   private executeShortcut<T>(
     method: HttpMethod,
     url: string,
-    options?: ShortcutRequestOptions,
+    options?: ShortcutRequestOptions | ResponseType | AbortSignal,
     signal?: AbortSignal,
+    body?: unknown,
   ): Promise<T> {
-    const { responseType, ...requestOptions } = options ?? {};
+    if (this.isAbortSignal(options)) {
+      signal ??= options;
+      options = undefined;
+    }
+    if (typeof options === "string") {
+      return this._execute<T>(method, url, body === undefined ? undefined : { body }, signal, {
+        responseType: options,
+      });
+    }
+    if (options === undefined) {
+      return this._execute<T>(method, url, body === undefined ? undefined : { body }, signal);
+    }
+    // Snapshot body-bearing options first, preserving object-spread getter and inheritance semantics.
+    const { responseType, ...requestOptions } = body === undefined ? options : { ...options, body };
     return this._execute<T>(
       method,
       url,
@@ -365,7 +422,6 @@ export class HyperClient {
    * @en Performs a GET request and returns the parsed response.
    * @template T - Expected response body type.
    * @param url - Request URL.
-   * @param responseType - Optional response format override.
    * @param signal - Optional abort signal.
    * @returns Promise resolving to the parsed response body.
    */
@@ -385,8 +441,7 @@ export class HyperClient {
     optionsOrResponseType?: ShortcutRequestOptions | ResponseType | AbortSignal,
     signal?: AbortSignal,
   ): Promise<T> {
-    const normalized = this.normalizeNoBodyShortcutOptions(optionsOrResponseType);
-    return this.executeShortcut<T>("GET", url, normalized.options, signal ?? normalized.signal);
+    return this.executeShortcut<T>("GET", url, optionsOrResponseType, signal);
   }
 
   /**
@@ -418,8 +473,7 @@ export class HyperClient {
     optionsOrResponseType?: ShortcutRequestOptions | ResponseType | AbortSignal,
     signal?: AbortSignal,
   ): Promise<T> {
-    const normalized = this.normalizeBodyShortcutOptions(optionsOrResponseType, body);
-    return this.executeShortcut<T>("POST", url, normalized.options, signal ?? normalized.signal);
+    return this.executeShortcut<T>("POST", url, optionsOrResponseType, signal, body);
   }
 
   /**
@@ -451,8 +505,7 @@ export class HyperClient {
     optionsOrResponseType?: ShortcutRequestOptions | ResponseType | AbortSignal,
     signal?: AbortSignal,
   ): Promise<T> {
-    const normalized = this.normalizeBodyShortcutOptions(optionsOrResponseType, body);
-    return this.executeShortcut<T>("PUT", url, normalized.options, signal ?? normalized.signal);
+    return this.executeShortcut<T>("PUT", url, optionsOrResponseType, signal, body);
   }
 
   /**
@@ -484,8 +537,7 @@ export class HyperClient {
     optionsOrResponseType?: ShortcutRequestOptions | ResponseType | AbortSignal,
     signal?: AbortSignal,
   ): Promise<T> {
-    const normalized = this.normalizeBodyShortcutOptions(optionsOrResponseType, body);
-    return this.executeShortcut<T>("PATCH", url, normalized.options, signal ?? normalized.signal);
+    return this.executeShortcut<T>("PATCH", url, optionsOrResponseType, signal, body);
   }
 
   /**
@@ -513,8 +565,7 @@ export class HyperClient {
     optionsOrResponseType?: ShortcutRequestOptions | ResponseType | AbortSignal,
     signal?: AbortSignal,
   ): Promise<T> {
-    const normalized = this.normalizeNoBodyShortcutOptions(optionsOrResponseType);
-    return this.executeShortcut<T>("DELETE", url, normalized.options, signal ?? normalized.signal);
+    return this.executeShortcut<T>("DELETE", url, optionsOrResponseType, signal);
   }
 
   /**
@@ -546,8 +597,7 @@ export class HyperClient {
     optionsOrResponseType?: ShortcutRequestOptions | ResponseType | AbortSignal,
     signal?: AbortSignal,
   ): Promise<T> {
-    const normalized = this.normalizeBodyShortcutOptions(optionsOrResponseType, body);
-    return this.executeShortcut<T>("OPTIONS", url, normalized.options, signal ?? normalized.signal);
+    return this.executeShortcut<T>("OPTIONS", url, optionsOrResponseType, signal, body);
   }
 
   /**
@@ -610,6 +660,15 @@ export class HyperClient {
     });
   }
 
+  /**
+   * @ru Выполняет HTTP-запрос методом QUERY с необязательным телом и возвращает распарсенный ответ.
+   * @en Performs an HTTP QUERY request with an optional body and returns the parsed response.
+   * @typeParam T - Expected response body type; does not perform runtime validation.
+   * @param url - Absolute URL or URL resolved against the configured baseURL.
+   * @param body - Optional request body; undefined does not override a body supplied in options.
+   * @param signal - Additional cancellation signal.
+   * @returns Promise resolving to parsed response data; request failures reject it.
+   */
   public query<T = unknown>(url: string, body?: unknown, signal?: AbortSignal): Promise<T>;
   public query<T = unknown>(
     url: string,
@@ -629,8 +688,7 @@ export class HyperClient {
     optionsOrResponseType?: ShortcutRequestOptions | ResponseType | AbortSignal,
     signal?: AbortSignal,
   ): Promise<T> {
-    const normalized = this.normalizeBodyShortcutOptions(optionsOrResponseType, body);
-    return this.executeShortcut<T>("QUERY", url, normalized.options, signal ?? normalized.signal);
+    return this.executeShortcut<T>("QUERY", url, optionsOrResponseType, signal, body);
   }
 
   /**

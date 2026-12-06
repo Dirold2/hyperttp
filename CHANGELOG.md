@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.8.0] - 2026-12-04
+
+### Performance
+
+- Avoid a redundant body-options copy in `RequestBuilder.send()` and allocate normalized query records only when non-nullish values remain. Preserve fresh per-send options, query-array snapshots, and body-property semantics; isolated preparation improves, without a consistent end-to-end throughput gain.
+- Normalize shortcut overloads directly in the shared executor, removing intermediate argument wrappers while preserving body overrides and cancellation-signal precedence.
+- Index server routes by literal and parameter segments instead of scanning and sorting the full route table per request. Preserve path precedence, parameter decoding, and method-specific 405 responses; route registration now builds the index and caches the Allow header.
+
+### Changed
+
+- Use `hformen` for query-string and form-body serialization in the high-level request builder.
+- Update Core to `^3.1.4`, REST to `^0.1.5`, `@hyperttp/types` to `^0.5.8`, and the built-in plugin dependencies; refresh development tooling and the dependency lockfile.
+- Expand bilingual HyperClient JSDoc and update English/Russian documentation for transport selection, SHA-384 Content-Digest, cancellation, benchmarks, and release checks.
+
+### Tooling
+
+- Create a version tag only after all CI jobs pass on pushes to `main`, leaving existing tags unchanged.
+- Add an explicit Node type reference for editor checks of tests importing `node:async_hooks`.
+
+- Move the general test TypeScript configuration from `tests/tsconfig.json` to root-level `tsconfig.test.json`, retaining the separate HTTP/2 options check.
+- Add isolated native signal-combination benchmarks and regression coverage for per-request composite signals and first-reason cancellation propagation from either parent.
+- Bundle the Chromium smoke test as ESM and load it as a module script, allowing dependencies with top-level await without externalizing them or disabling crypto.
+
 ## [0.7.10] - 2026-11-27
 
 ### Added

@@ -265,3 +265,49 @@ jobs:
             --module NodeNext \
             --moduleResolution NodeNext \
             --types node
+
+  tag:
+    name: Tag validated version
+    needs: [quality, node-runtime, bun-runtime, deno-runtime, browser-bundle, package-consumer]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout validated commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+
+      - name: Create version tag if absent
+        env:
+          VALIDATED_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module <<'EOF'
+          import { readFileSync } from "node:fs";
+          import { execFileSync, spawnSync } from "node:child_process";
+
+          const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+          if (typeof version !== "string" || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(version)) {
+            throw new Error("package.json must contain a valid release version");
+          }
+          const tag = `v${version}`;
+          const ref = `refs/tags/${tag}`;
+          const existing = spawnSync("git", ["ls-remote", "--exit-code", "--tags", "origin", ref], { encoding: "utf8" });
+          if (existing.error) throw existing.error;
+          if (existing.status === 0) {
+            console.log(`${tag} already exists; leaving it unchanged.`);
+          } else if (existing.status === 2) {
+            execFileSync("git", ["tag", tag, process.env.VALIDATED_SHA], { stdio: "inherit" });
+            execFileSync("git", ["push", "origin", `${ref}:${ref}`], { stdio: "inherit" });
+            console.log(`Created ${tag} for validated commit ${process.env.VALIDATED_SHA}.`);
+          } else {
+            throw new Error(`Cannot check remote tag (exit ${existing.status}): ${existing.stderr}`);
+          }
+          EOF

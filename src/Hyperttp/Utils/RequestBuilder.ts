@@ -226,27 +226,27 @@ export class RequestBuilder {
   }
 
   /**
-   * @ru Формирует опции запроса из текущих настроек.
-   * @en Builds request options from current settings.
+   * @ru Формирует отдельный объект опций; query создаётся только при наличии значений.
+   * @en Builds a fresh options object, allocating query only when values are present.
    * @returns RestRequestOptions ready for dispatching.
    */
   private toOptions(): RestRequestOptions {
     const opts: RestRequestOptions = {};
-    const query: NonNullable<RestRequestOptions["query"]> = {};
+    let query: RestRequestOptions["query"];
 
     for (const [key, value] of Object.entries(this._queryParams)) {
       if (value == null) continue;
 
       if (Array.isArray(value)) {
         const items = value.filter((item): item is string | number | boolean => item != null);
-        if (items.length > 0) query[key] = items;
+        if (items.length > 0) (query ??= {})[key] = items;
       } else {
-        query[key] = value;
+        (query ??= {})[key] = value;
       }
     }
 
     if (Object.keys(this._headers).length > 0) opts.headers = this._headers;
-    if (Object.keys(query).length > 0) opts.query = query;
+    if (query && Object.keys(query).length > 0) opts.query = query;
     if (this._body !== undefined) opts.body = this._body;
     if (this._timeout !== undefined) opts.timeout = this._timeout;
     return opts;
@@ -267,12 +267,14 @@ export class RequestBuilder {
     }
 
     const m = this._method;
-    const hasBody = m === "POST" || m === "PUT" || m === "PATCH" || m === "OPTIONS";
+    if (m === "POST" || m === "PUT" || m === "PATCH" || m === "OPTIONS") {
+      opts.body = this._body;
+    }
 
     return this._client._execute<T>(
       this._method,
       url,
-      hasBody ? { ...opts, body: this._body } : opts,
+      opts,
       this._signal,
       this._responseType ? { responseType: this._responseType } : undefined,
     );

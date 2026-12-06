@@ -36,10 +36,52 @@ type ProtocolHandler = (
   context: ServerRequestContext,
 ) => unknown | Promise<unknown>;
 type Route<Services> = {
-  method: HttpMethod;
   segments: Segment[];
   handler: RouteHandler<Services>;
 };
+type RouteNode<Services> = {
+  literals?: Map<string, RouteNode<Services>>;
+  parameter?: RouteNode<Services>;
+  methods?: Map<string, Route<Services>>;
+  allow?: string;
+};
+
+/**
+ * @ru Ищет наиболее конкретный путь независимо от метода, возвращаясь к параметрам при тупике.
+ * @en Finds the most specific path independently of its method, backtracking to parameters on a dead end.
+ * @param root - Route trie built during registration.
+ * @param parts - Raw path segments; empty segments never match parameters.
+ * @returns The best complete path node, or undefined. Uses no recursion for untrusted path depth.
+ */
+function findRouteNode<S>(root: RouteNode<S>, parts: string[]): RouteNode<S> | undefined {
+  let node = root;
+  let index = 0;
+  let alternatives: Array<{ node: RouteNode<S>; index: number }> | undefined;
+  while (true) {
+    if (index === parts.length) {
+      if (node.methods) return node;
+    } else {
+      const part = parts[index]!;
+      const literal = node.literals?.get(part);
+      const parameter = part !== "" ? node.parameter : undefined;
+      if (literal) {
+        if (parameter) (alternatives ??= []).push({ node: parameter, index: index + 1 });
+        node = literal;
+        index++;
+        continue;
+      }
+      if (parameter) {
+        node = parameter;
+        index++;
+        continue;
+      }
+    }
+    const alternative = alternatives?.pop();
+    if (!alternative) return undefined;
+    node = alternative.node;
+    index = alternative.index;
+  }
+}
 
 function parsePath(path: string): Segment[] {
   if (!path.startsWith("/") || /[?#]/.test(path)) {
@@ -67,7 +109,7 @@ export type HyperServer<Services = Record<never, never>> = HyperServerImplementa
 class HyperServerImplementation<Services = Record<never, never>> {
   private protocolEndpoint?: ProtocolEndpoint;
   private readonly protocolFacades = new Map<string, object>();
-  private readonly routes: Route<Services>[] = [];
+  private readonly routes: RouteNode<Services> = {};
   private readonly middleware: ServerMiddleware<Services>[] = [];
   private state: "configuring" | "starting" | "running" | "closing" | "closed" = "configuring";
   private startup?: Promise<TransportServer>;
@@ -191,26 +233,30 @@ class HyperServerImplementation<Services = Record<never, never>> {
   ): HyperServer<Services> {
     this.assertConfiguring();
     const segments = parsePath(path);
-    for (const method of methods) {
-      if (
-        this.routes.some(
-          (route) =>
-            route.method === method &&
-            route.segments.length === segments.length &&
-            route.segments.every((segment, i) => {
-              const other = segments[i]!;
-              return "literal" in segment
-                ? "literal" in other && segment.literal === other.literal
-                : "param" in other;
-            }),
-        )
-      ) {
-        throw new Error("[HyperServer] Duplicate route pattern for this method.");
+    let node = this.routes;
+    for (const segment of segments) {
+      if ("param" in segment) {
+        node = node.parameter ??= {};
+      } else {
+        const literals = (node.literals ??= new Map());
+        let child = literals.get(segment.literal);
+        if (!child) {
+          child = {};
+          literals.set(segment.literal, child);
+        }
+        node = child;
       }
     }
     for (const method of methods) {
-      this.routes.push({ method, segments, handler: handler as RouteHandler<Services> });
+      if (node.methods?.has(method)) {
+        throw new Error("[HyperServer] Duplicate route pattern for this method.");
+      }
     }
+    const handlers = (node.methods ??= new Map());
+    for (const method of methods) {
+      handlers.set(method, { segments, handler: handler as RouteHandler<Services> });
+    }
+    node.allow = [...handlers.keys()].sort().join(", ");
     return this.facade;
   }
 
@@ -225,31 +271,9 @@ class HyperServerImplementation<Services = Record<never, never>> {
     context: ServerRequestContext,
   ): Promise<RestServerResponse> {
     const parts = request.path.split("/").slice(1);
-    const matches = this.routes.filter(
-      (route) =>
-        route.segments.length === parts.length &&
-        route.segments.every((segment, i) =>
-          "param" in segment ? parts[i] !== "" : segment.literal === parts[i],
-        ),
-    );
-    // Literal segments take precedence at the first differing segment, independent of registration order.
-    matches.sort((a, b) => {
-      for (let i = 0; i < a.segments.length; i++) {
-        const difference =
-          Number("literal" in b.segments[i]!) - Number("literal" in a.segments[i]!);
-        if (difference) return difference;
-      }
-      return 0;
-    });
-    const best = matches[0];
-    const samePath = best
-      ? matches.filter((route) =>
-          route.segments.every(
-            (segment, i) => "literal" in segment === "literal" in best.segments[i]!,
-          ),
-        )
-      : [];
-    const route = samePath.find((candidate) => candidate.method === request.method);
+    // Select the path before the method: a static path must still produce 405 over a parameter route.
+    const best = findRouteNode(this.routes, parts);
+    const route = best?.methods?.get(request.method);
     const params: Record<string, string> = Object.create(null);
     try {
       route?.segments.forEach((segment, i) => {
@@ -269,7 +293,7 @@ class HyperServerImplementation<Services = Record<never, never>> {
       if (best)
         return {
           status: 405,
-          headers: { Allow: [...new Set(samePath.map((r) => r.method))].sort().join(", ") },
+          headers: { Allow: best.allow! },
         };
       return { status: 404 };
     };

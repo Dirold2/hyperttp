@@ -31,13 +31,13 @@ report("CHROMIUM_SMOKE_PASSED");
   },
   bundle: true,
   platform: "browser",
-  format: "iife",
+  format: "esm",
   write: false,
   logLevel: "silent",
 });
 const html = `<!doctype html><html data-result="pending"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; connect-src 'none'">
-</head><body><pre>Chromium built-package smoke (no externals)\n</pre><script>${bundle.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
+</head><body><pre>Chromium built-package smoke (no externals)\n</pre><script type="module">${bundle.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
 await writeFile(new URL("index.html", output), html);
 const result = spawnSync(
   process.env.CHROMIUM_PATH ?? "chromium",

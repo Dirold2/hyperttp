@@ -1,0 +1,707 @@
+{
+  "runtime": "v26.13.1",
+  "platform": "linux",
+  "arch": "x64",
+  "iterations": 100000,
+  "rounds": 5,
+  "warmup": 10000,
+  "samplingInterval": 32768,
+  "results": [
+    {
+      "group": "client",
+      "name": "HyperClient.get/bare/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 771694.5703577746,
+      "ns": 1295.84947,
+      "bytes": 2446.854,
+      "minBytes": 2408.6952,
+      "maxBytes": 2499.6516,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.get/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 684509.3005750367,
+          "ns": 1460.9005299999994,
+          "bytes": 2458.54624
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.get/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 771783.7824888558,
+          "ns": 1295.69968,
+          "bytes": 2408.6952
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.get/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 768191.5242817275,
+          "ns": 1301.7587,
+          "bytes": 2446.854
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.get/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 771694.5703577746,
+          "ns": 1295.84947,
+          "bytes": 2445.07968
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.get/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 771906.1424809522,
+          "ns": 1295.49429,
+          "bytes": 2499.6516
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.post/bare/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 515932.73549662007,
+      "ns": 1938.23716,
+      "bytes": 2626.8432,
+      "minBytes": 2585.21544,
+      "maxBytes": 2663.64448,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.post/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 484701.36828918173,
+          "ns": 2063.12601,
+          "bytes": 2634.28512
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.post/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 505426.98944642674,
+          "ns": 1978.52513,
+          "bytes": 2624.57944
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.post/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 517086.1259840738,
+          "ns": 1933.9138099999998,
+          "bytes": 2626.8432
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.post/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 515932.73549662007,
+          "ns": 1938.23716,
+          "bytes": 2663.64448
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.post/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 520652.7264953644,
+          "ns": 1920.66602,
+          "bytes": 2585.21544
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.put/bare/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 489409.7241552206,
+      "ns": 2043.2777500000002,
+      "bytes": 2619.9068,
+      "minBytes": 2597.8636,
+      "maxBytes": 2629.97512,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.put/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 443400.8286647143,
+          "ns": 2255.29574,
+          "bytes": 2597.8636
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.put/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 527706.0505055429,
+          "ns": 1894.99438,
+          "bytes": 2629.97512
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.put/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 489409.7241552206,
+          "ns": 2043.2777500000002,
+          "bytes": 2619.9068
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.put/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 495541.8404880845,
+          "ns": 2017.9930700000002,
+          "bytes": 2613.87584
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.put/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 482720.8642611183,
+          "ns": 2071.59059,
+          "bytes": 2624.78096
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.patch/bare/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 506350.31141455576,
+      "ns": 1974.91732,
+      "bytes": 2622.85672,
+      "minBytes": 2608.0464,
+      "maxBytes": 2655.28456,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.patch/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 511624.3639185328,
+          "ns": 1954.5589900000002,
+          "bytes": 2637.94648
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.patch/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 473885.29951313784,
+          "ns": 2110.21528,
+          "bytes": 2608.0464
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.patch/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 506350.31141455576,
+          "ns": 1974.91732,
+          "bytes": 2655.28456
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.patch/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 502485.6028201944,
+          "ns": 1990.1067700000003,
+          "bytes": 2622.85672
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.patch/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 531461.2970538294,
+          "ns": 1881.60456,
+          "bytes": 2610.75592
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.options/bare/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 507020.8546702497,
+      "ns": 1972.30546,
+      "bytes": 2631.72816,
+      "minBytes": 2586.67576,
+      "maxBytes": 2644.95632,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.options/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 497320.2940328656,
+          "ns": 2010.77658,
+          "bytes": 2644.95632
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.options/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 520010.23837758135,
+          "ns": 1923.03906,
+          "bytes": 2586.67576
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.options/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 507020.8546702497,
+          "ns": 1972.30546,
+          "bytes": 2592.56936
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.options/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 507480.86937948375,
+          "ns": 1970.5176300000003,
+          "bytes": 2639.44136
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.options/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 504065.01975014963,
+          "ns": 1983.87105,
+          "bytes": 2631.72816
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.query/bare/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 512143.81326048396,
+      "ns": 1952.57655,
+      "bytes": 2635.95448,
+      "minBytes": 2579.41848,
+      "maxBytes": 2651.7312,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.query/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 501848.0353161302,
+          "ns": 1992.63508,
+          "bytes": 2651.7312
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.query/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 510675.91491215955,
+          "ns": 1958.18908,
+          "bytes": 2623.7916
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.query/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 512143.81326048396,
+          "ns": 1952.57655,
+          "bytes": 2579.41848
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.query/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 520572.358480244,
+          "ns": 1920.96254,
+          "bytes": 2648.50432
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.query/bare/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 512583.38386124035,
+          "ns": 1950.9021,
+          "bytes": 2635.95448
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.get/full/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 515426.6102038121,
+      "ns": 1940.1404199999997,
+      "bytes": 2976.64608,
+      "minBytes": 2900.58072,
+      "maxBytes": 2988.5296,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.get/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 515426.6102038121,
+          "ns": 1940.1404199999997,
+          "bytes": 2944.28064
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.get/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 478931.9166910383,
+          "ns": 2087.97945,
+          "bytes": 2988.5296
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.get/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 517460.932631016,
+          "ns": 1932.51304,
+          "bytes": 2976.64608
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.get/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 478994.23931830155,
+          "ns": 2087.7077799999997,
+          "bytes": 2900.58072
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.get/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 520236.1780686864,
+          "ns": 1922.20388,
+          "bytes": 2981.14528
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.post/full/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 149459.17167461256,
+      "ns": 6690.790460000001,
+      "bytes": 5544.42504,
+      "minBytes": 5509.02552,
+      "maxBytes": 5619.73616,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.post/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 149459.17167461256,
+          "ns": 6690.790460000001,
+          "bytes": 5544.42504
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.post/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 147131.85004310662,
+          "ns": 6796.62493,
+          "bytes": 5543.90952
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.post/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 159055.06277911278,
+          "ns": 6287.130900000001,
+          "bytes": 5619.73616
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.post/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 144994.37632786666,
+          "ns": 6896.81921,
+          "bytes": 5509.02552
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.post/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 154363.20861223954,
+          "ns": 6478.22761,
+          "bytes": 5553.27888
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.put/full/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 152171.31260114952,
+      "ns": 6571.54087,
+      "bytes": 5505.42056,
+      "minBytes": 5430.20768,
+      "maxBytes": 5619.67664,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.put/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 153826.90276425803,
+          "ns": 6500.81346,
+          "bytes": 5430.20768
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.put/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 152171.31260114952,
+          "ns": 6571.54087,
+          "bytes": 5503.88152
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.put/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 151335.55313028896,
+          "ns": 6607.83259,
+          "bytes": 5541.3384
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.put/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 142874.54763042871,
+          "ns": 6999.14727,
+          "bytes": 5619.67664
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.put/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 156373.7996711953,
+          "ns": 6394.93318,
+          "bytes": 5505.42056
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.patch/full/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 151794.23395394388,
+      "ns": 6587.8655199999985,
+      "bytes": 5544.26872,
+      "minBytes": 5520.27104,
+      "maxBytes": 5571.34616,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.patch/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 151794.23395394388,
+          "ns": 6587.8655199999985,
+          "bytes": 5520.27104
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.patch/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 155525.08107258086,
+          "ns": 6429.831079999999,
+          "bytes": 5531.47752
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.patch/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 155092.92583415654,
+          "ns": 6447.74734,
+          "bytes": 5544.26872
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.patch/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 149444.8583801342,
+          "ns": 6691.431279999999,
+          "bytes": 5571.34616
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.patch/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 144307.02897401433,
+          "ns": 6929.66938,
+          "bytes": 5550.24912
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.options/full/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 148342.40395460912,
+      "ns": 6741.16081,
+      "bytes": 5541.63664,
+      "minBytes": 5520.98032,
+      "maxBytes": 5571.14336,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.options/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 147892.1807437075,
+          "ns": 6761.6827,
+          "bytes": 5544.98096
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.options/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 148342.40395460912,
+          "ns": 6741.16081,
+          "bytes": 5541.63664
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.options/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 143217.92517843022,
+          "ns": 6982.366199999999,
+          "bytes": 5571.14336
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.options/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 155106.36153510388,
+          "ns": 6447.188820000001,
+          "bytes": 5520.98032
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.options/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 148465.87964725707,
+          "ns": 6735.55434,
+          "bytes": 5530.96008
+        }
+      ]
+    },
+    {
+      "group": "client",
+      "name": "HyperClient.query/full/options/fixed-transport",
+      "async": true,
+      "iterations": 100000,
+      "ops": 151592.41150641764,
+      "ns": 6596.63627,
+      "bytes": 5556.17792,
+      "minBytes": 5527.6788,
+      "maxBytes": 5587.72664,
+      "samples": [
+        {
+          "group": "client",
+          "name": "HyperClient.query/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 145764.83033139195,
+          "ns": 6860.36541,
+          "bytes": 5587.72664
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.query/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 151592.41150641764,
+          "ns": 6596.63627,
+          "bytes": 5556.17792
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.query/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 151954.21793249316,
+          "ns": 6580.929530000001,
+          "bytes": 5530.93048
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.query/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 146380.87214443818,
+          "ns": 6831.49366,
+          "bytes": 5563.43992
+        },
+        {
+          "group": "client",
+          "name": "HyperClient.query/full/options/fixed-transport",
+          "async": true,
+          "iterations": 100000,
+          "ops": 153149.16375540957,
+          "ns": 6529.58185,
+          "bytes": 5527.6788
+        }
+      ]
+    }
+  ]
+}
